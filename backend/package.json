@@ -37,7 +37,7 @@
   "jest": {
     "testEnvironment": "node",
     "testTimeout": 30000,
-    "setupFilesAfterFramework": [],
+    "setupFiles": [],
     "testMatch": ["**/tests/**/*.test.js"]
   }
 }
