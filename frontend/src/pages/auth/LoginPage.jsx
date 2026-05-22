@@ -125,11 +125,7 @@ const LoginPage = () => {
             </button>
           </form>
           
-          <div style={{ marginTop: '20px', padding: '12px', background: 'rgba(52,211,153,0.08)', borderRadius: '8px', fontSize: '11px', color: 'var(--color-text-muted)', textAlign: 'center' }}>
-            <strong style={{ color: '#34d399' }}>Demo accounts:</strong><br />
-            admin@taskmanager.com / Admin123<br />
-            john@example.com / User1234
-          </div>
+
         </div>
 
         {/* Brand/Welcome Panel */}
