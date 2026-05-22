@@ -1,0 +1,40 @@
+openapi: 3.0.0
+info:
+  title: Task Manager API
+  version: 1.0.0
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /api/metrics:
+    get:
+      summary: Metrics
+      responses:
+        '200':
+          description: OK
+  /api/auth/register:
+    post:
+      summary: Register a user
+      responses:
+        '201':
+          description: Created
+  /api/auth/login:
+    post:
+      summary: Login user
+      responses:
+        '200':
+          description: Success
+  /api/tasks:
+    get:
+      summary: Get tasks
+      responses:
+        '200':
+          description: Success
+    post:
+      summary: Create task
+      responses:
+        '201':
+          description: Created

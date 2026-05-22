@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import './Sidebar.css';
 
 const NavItem = ({ to, icon, label }) => (
@@ -14,6 +15,7 @@ const NavItem = ({ to, icon, label }) => (
 
 const Sidebar = ({ isOpen, onClose }) => {
   const { user, isAdmin, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <>
@@ -60,6 +62,9 @@ const Sidebar = ({ isOpen, onClose }) => {
               <div className="sidebar-user-role">{user?.role}</div>
             </div>
           </div>
+          <button className="btn btn-secondary btn-full btn-sm" onClick={toggleTheme} style={{ marginBottom: '8px' }}>
+            {theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode'}
+          </button>
           <button className="btn btn-secondary btn-full btn-sm" onClick={logout}>
             🚪 Sign Out
           </button>

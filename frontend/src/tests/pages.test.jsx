@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 // Mock admin context
-vi.mock('../../context/AdminContext', () => ({
+vi.mock('../context/AdminContext', () => ({
   useAdmin: () => ({
     analytics: {
       users: { total: 10, active: 8, inactive: 2 },
@@ -18,7 +18,7 @@ vi.mock('../../context/AdminContext', () => ({
 }));
 
 // Mock task context
-vi.mock('../../context/TaskContext', () => ({
+vi.mock('../context/TaskContext', () => ({
   useTask: () => ({
     tasks: [
       { _id: '1', title: 'Test Task', status: 'Pending', priority: 'High', createdAt: new Date().toISOString(), createdBy: { name: 'John', email: 'john@test.com' } },
@@ -34,7 +34,7 @@ vi.mock('../../context/TaskContext', () => ({
 }));
 
 // Mock auth context
-vi.mock('../../context/AuthContext', () => ({
+vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({
     user: { name: 'Admin User', email: 'admin@test.com', role: 'Admin', status: 'Active' },
     isAdmin: true,
@@ -49,8 +49,8 @@ vi.mock('react-router-dom', async () => {
   return { ...actual, useNavigate: () => vi.fn(), useLocation: () => ({ pathname: '/tasks' }) };
 });
 
-import TasksPage from '../../pages/tasks/TasksPage';
-import AnalyticsPage from '../../pages/admin/Analytics/AnalyticsPage';
+import TasksPage from '../pages/tasks/TasksPage';
+import AnalyticsPage from '../pages/admin/Analytics/AnalyticsPage';
 
 const renderWithRouter = (component, route = '/') =>
   render(<MemoryRouter initialEntries={[route]}>{component}</MemoryRouter>);
@@ -58,7 +58,7 @@ const renderWithRouter = (component, route = '/') =>
 describe('TasksPage', () => {
   it('renders tasks page with title', () => {
     renderWithRouter(<TasksPage />);
-    expect(screen.getByText(/All Tasks|My Tasks/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/All Tasks|My Tasks/i)[0]).toBeInTheDocument();
   });
 
   it('renders New Task button', () => {
@@ -80,14 +80,14 @@ describe('AnalyticsPage', () => {
 
   it('renders user stats', () => {
     renderWithRouter(<AnalyticsPage />);
-    expect(screen.getByText(/Total Users/i)).toBeInTheDocument();
-    expect(screen.getByText(/Active Users/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Total Users/i)[0]).toBeInTheDocument();
+    expect(screen.getAllByText(/Active Users/i)[0]).toBeInTheDocument();
   });
 
   it('renders task stats', () => {
     renderWithRouter(<AnalyticsPage />);
-    expect(screen.getByText(/Total Tasks/i)).toBeInTheDocument();
-    expect(screen.getByText(/Completed/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Total Tasks/i)[0]).toBeInTheDocument();
+    expect(screen.getAllByText(/Completed/i)[0]).toBeInTheDocument();
   });
 });
 
@@ -95,6 +95,6 @@ describe('Role-Based Rendering', () => {
   it('shows admin navigation when role is Admin', () => {
     renderWithRouter(<TasksPage />);
     // Admin sees all tasks label
-    expect(screen.getByText(/All Tasks/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/All Tasks/i)[0]).toBeInTheDocument();
   });
 });

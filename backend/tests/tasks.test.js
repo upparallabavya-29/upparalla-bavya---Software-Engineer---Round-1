@@ -3,8 +3,8 @@ process.env.JWT_EXPIRES_IN = '1d';
 process.env.NODE_ENV = 'test';
 
 const request = require('supertest');
-const app = require('../../app');
-const { connectTestDB, disconnectTestDB, clearTestDB } = require('../helpers/testDB');
+const app = require('../app');
+const { connectTestDB, disconnectTestDB, clearTestDB } = require('./helpers/testDB');
 
 let userToken, adminToken, userId, adminId;
 
@@ -243,7 +243,7 @@ describe('Activity Logging', () => {
       password: 'User1234',
     });
 
-    const ActivityLog = require('../../models/ActivityLog').ActivityLog;
+    const ActivityLog = require('../models/ActivityLog').ActivityLog;
     const log = await ActivityLog.findOne({ action: 'LOGIN' });
     expect(log).toBeTruthy();
   });
@@ -254,7 +254,7 @@ describe('Activity Logging', () => {
       .set('Authorization', `Bearer ${userToken}`)
       .send({ title: 'Logged Task' });
 
-    const ActivityLog = require('../../models/ActivityLog').ActivityLog;
+    const ActivityLog = require('../models/ActivityLog').ActivityLog;
     const log = await ActivityLog.findOne({ action: 'TASK_CREATED' });
     expect(log).toBeTruthy();
   });

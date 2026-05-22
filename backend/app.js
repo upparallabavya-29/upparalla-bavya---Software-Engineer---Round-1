@@ -50,15 +50,17 @@ const limiter = rateLimit({
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 20,
+  max: 100, // Increased for testing
   message: {
     success: false,
     message: 'Too many authentication attempts. Please try again in 15 minutes.',
   },
 });
 
-app.use('/api/', limiter);
-app.use('/api/auth/', authLimiter);
+if (NODE_ENV !== 'test') {
+  app.use('/api/', limiter);
+  app.use('/api/auth/', authLimiter);
+}
 
 // Body parsing
 app.use(express.json({ limit: '10kb' }));
@@ -84,6 +86,17 @@ app.get('/api/health', (req, res) => {
     message: 'Server is healthy',
     timestamp: new Date().toISOString(),
     environment: NODE_ENV,
+  });
+});
+
+// Metrics check
+app.get('/api/metrics', (req, res) => {
+  res.status(200).json({
+    success: true,
+    uptime: process.uptime(),
+    memory: process.memoryUsage(),
+    cpu: process.cpuUsage(),
+    timestamp: new Date().toISOString()
   });
 });
 

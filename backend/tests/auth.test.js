@@ -3,8 +3,8 @@ process.env.JWT_EXPIRES_IN = '1d';
 process.env.NODE_ENV = 'test';
 
 const request = require('supertest');
-const app = require('../../app');
-const { connectTestDB, disconnectTestDB, clearTestDB } = require('../helpers/testDB');
+const app = require('../app');
+const { connectTestDB, disconnectTestDB, clearTestDB } = require('./helpers/testDB');
 
 beforeAll(async () => {
   await connectTestDB();
@@ -104,7 +104,7 @@ describe('Auth API', () => {
     });
 
     it('should block inactive users from logging in', async () => {
-      const User = require('../../models/User');
+      const User = require('../models/User');
       await User.findOneAndUpdate({ email: registerData.email }, { status: 'Inactive' });
 
       const res = await request(app).post('/api/auth/login').send({
@@ -140,7 +140,7 @@ describe('Auth Middleware', () => {
   });
 
   it('should block deleted user access', async () => {
-    const User = require('../../models/User');
+    const User = require('../models/User');
     const registerRes = await request(app)
       .post('/api/auth/register')
       .send({ name: 'Del User', email: 'del@test.com', password: 'Test1234' });

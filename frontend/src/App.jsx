@@ -5,6 +5,7 @@ import { AdminProvider } from './context/AdminContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 import AdminRoute from './routes/AdminRoute';
 
+import { ThemeProvider } from './context/ThemeContext';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import TasksPage from './pages/tasks/TasksPage';
@@ -18,7 +19,8 @@ import { ForbiddenPage, NotFoundPage } from './pages/ErrorPages';
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
         <TaskProvider>
           <AdminProvider>
             <Routes>
@@ -86,7 +88,8 @@ function App() {
           </AdminProvider>
         </TaskProvider>
       </AuthProvider>
-    </BrowserRouter>
+    </ThemeProvider>
+  </BrowserRouter>
   );
 }
 

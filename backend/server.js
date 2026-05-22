@@ -1,6 +1,7 @@
 const { validateEnv, PORT } = require('./config/env');
 
 // Validate env before anything
+// Trigger nodemon restart after db.js update
 validateEnv();
 
 const app = require('./app');

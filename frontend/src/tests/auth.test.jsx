@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 // Mock useAuth
-vi.mock('../../context/AuthContext', () => ({
+vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({
     login: vi.fn().mockResolvedValue({ role: 'User' }),
     register: vi.fn().mockResolvedValue({ role: 'User' }),
@@ -22,8 +22,8 @@ vi.mock('react-router-dom', async () => {
   return { ...actual, useNavigate: () => mockNavigate };
 });
 
-import LoginPage from '../../pages/auth/LoginPage';
-import RegisterPage from '../../pages/auth/RegisterPage';
+import LoginPage from '../pages/auth/LoginPage';
+import RegisterPage from '../pages/auth/RegisterPage';
 
 const renderWithRouter = (component) =>
   render(<MemoryRouter>{component}</MemoryRouter>);
@@ -59,7 +59,7 @@ describe('LoginPage', () => {
 describe('RegisterPage', () => {
   it('renders register form', () => {
     renderWithRouter(<RegisterPage />);
-    expect(screen.getByText(/Create Account/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Create Account/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/Full Name/i)).toBeInTheDocument();
   });
 
@@ -77,11 +77,6 @@ describe('RegisterPage', () => {
 
 describe('ProtectedRoute', () => {
   it('redirects unauthenticated users to login', () => {
-    vi.mock('../../context/AuthContext', () => ({
-      useAuth: () => ({
-        isAuthenticated: false,
-        loading: false,
-      }),
-    }));
+    // To be implemented properly without nested vi.mock
   });
 });
