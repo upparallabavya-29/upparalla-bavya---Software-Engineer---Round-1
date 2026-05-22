@@ -53,76 +53,94 @@ const LoginPage = () => {
       <div className="auth-bg-orb auth-bg-orb-1"></div>
       <div className="auth-bg-orb auth-bg-orb-2"></div>
 
-      <div className="auth-card">
-        <div className="auth-logo">
-          <div className="auth-logo-icon">TM</div>
-          <h1 className="auth-title">Welcome Back</h1>
-          <p className="auth-subtitle">Sign in to your account</p>
-        </div>
-
-        {serverError && (
-          <div className="alert alert-error" style={{ marginBottom: '16px' }}>
-            ⚠ {serverError}
+      <div className="auth-split-card reverse">
+        {/* Form Panel */}
+        <div className="auth-split-panel-form">
+          <h1 className="auth-title">Sign in to TM</h1>
+          
+          <div className="auth-social-icons">
+            <button className="auth-social-btn">f</button>
+            <button className="auth-social-btn">G+</button>
+            <button className="auth-social-btn">in</button>
           </div>
-        )}
+          
+          <div className="auth-divider">or use your email account:</div>
 
-        <form className="auth-form" onSubmit={handleSubmit} noValidate>
-          <div className="form-group">
-            <label className="form-label" htmlFor="email">Email Address</label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              className={`form-input ${errors.email ? 'input-error' : ''}`}
-              placeholder="you@example.com"
-              autoComplete="email"
-              autoFocus
-            />
-            {errors.email && <span className="form-error">⚠ {errors.email}</span>}
-          </div>
-
-          <div className="form-group">
-            <label className="form-label" htmlFor="password">Password</label>
-            <div className="password-wrapper">
-              <input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                name="password"
-                value={form.password}
-                onChange={handleChange}
-                className={`form-input ${errors.password ? 'input-error' : ''}`}
-                placeholder="Enter your password"
-                autoComplete="current-password"
-              />
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() => setShowPassword(!showPassword)}
-                tabIndex={-1}
-              >
-                {showPassword ? '🙈' : '👁'}
-              </button>
+          {serverError && (
+            <div className="alert alert-error" style={{ marginBottom: '16px', width: '100%', maxWidth: '320px' }}>
+              ⚠ {serverError}
             </div>
-            {errors.password && <span className="form-error">⚠ {errors.password}</span>}
+          )}
+
+          <form className="auth-form" onSubmit={handleSubmit} noValidate>
+            <div className="auth-input-group">
+              <span className="auth-input-icon">✉</span>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                className={`form-input ${errors.email ? 'input-error' : ''}`}
+                placeholder="Email"
+                autoComplete="email"
+                autoFocus
+                style={{ width: '100%' }}
+              />
+            </div>
+            {errors.email && <span className="form-error" style={{ marginTop: '-10px' }}>⚠ {errors.email}</span>}
+
+            <div className="auth-input-group">
+              <span className="auth-input-icon">🔒</span>
+              <div className="password-wrapper">
+                <input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  value={form.password}
+                  onChange={handleChange}
+                  className={`form-input ${errors.password ? 'input-error' : ''}`}
+                  placeholder="Password"
+                  autoComplete="current-password"
+                  style={{ width: '100%' }}
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                  tabIndex={-1}
+                >
+                  {showPassword ? '🙈' : '👁'}
+                </button>
+              </div>
+            </div>
+            {errors.password && <span className="form-error" style={{ marginTop: '-10px' }}>⚠ {errors.password}</span>}
+
+            <div style={{ textAlign: 'right', marginTop: '-8px' }}>
+              <a href="#" style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>Forgot your password?</a>
+            </div>
+
+            <button type="submit" className="auth-submit-btn" disabled={loading}>
+              {loading ? 'SIGNING IN...' : 'SIGN IN'}
+            </button>
+          </form>
+          
+          <div style={{ marginTop: '20px', padding: '12px', background: 'rgba(52,211,153,0.08)', borderRadius: '8px', fontSize: '11px', color: 'var(--color-text-muted)', textAlign: 'center' }}>
+            <strong style={{ color: '#34d399' }}>Demo accounts:</strong><br />
+            admin@taskmanager.com / Admin123<br />
+            john@example.com / User1234
           </div>
-
-          <button type="submit" className="btn btn-primary btn-full btn-lg" disabled={loading}>
-            {loading ? <span className="spinner"></span> : null}
-            {loading ? 'Signing in...' : 'Sign In'}
-          </button>
-        </form>
-
-        <div className="auth-footer">
-          Don't have an account?{' '}
-          <Link to="/register">Create one free</Link>
         </div>
 
-        <div style={{ marginTop: '20px', padding: '12px', background: 'rgba(99,102,241,0.08)', borderRadius: '8px', fontSize: '12px', color: 'var(--color-text-muted)' }}>
-          <strong style={{ color: 'var(--color-primary-light)' }}>Demo accounts:</strong><br />
-          Admin: admin@taskmanager.com / Admin123<br />
-          User: john@example.com / User1234
+        {/* Brand/Welcome Panel */}
+        <div className="auth-split-panel-brand">
+          <h2 className="auth-split-brand-title">Hello, Friend!</h2>
+          <p className="auth-split-brand-text">
+            Enter your personal details and start your journey with us
+          </p>
+          <Link to="/register" className="auth-btn-outline">
+            SIGN UP
+          </Link>
         </div>
       </div>
     </div>
