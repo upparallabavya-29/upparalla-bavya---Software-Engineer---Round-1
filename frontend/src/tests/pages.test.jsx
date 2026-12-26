@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
@@ -49,11 +49,16 @@ vi.mock('react-router-dom', async () => {
   return { ...actual, useNavigate: () => vi.fn(), useLocation: () => ({ pathname: '/tasks' }) };
 });
 
+import { ThemeProvider } from '../context/ThemeContext';
 import TasksPage from '../pages/tasks/TasksPage';
 import AnalyticsPage from '../pages/admin/Analytics/AnalyticsPage';
 
 const renderWithRouter = (component, route = '/') =>
-  render(<MemoryRouter initialEntries={[route]}>{component}</MemoryRouter>);
+  render(
+    <ThemeProvider>
+      <MemoryRouter initialEntries={[route]}>{component}</MemoryRouter>
+    </ThemeProvider>
+  );
 
 describe('TasksPage', () => {
   it('renders tasks page with title', () => {
