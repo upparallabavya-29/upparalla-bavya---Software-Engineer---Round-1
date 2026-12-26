@@ -64,7 +64,7 @@ assign/
 ## ⚡ Quick Start
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 20.19+ or 22.12+
 - MongoDB running locally or MongoDB Atlas URI
 
 ### 1. Backend Setup
@@ -76,6 +76,10 @@ npm run dev             # Starts on http://localhost:5000
 ```
 
 ### 2. Seed Database
+Set `ADMIN_PASSWORD` and `DEMO_USER_PASSWORD` in `backend/.env` first (12+ characters each).
+
+> ⚠️ Seeding **deletes all existing users, tasks and logs**. Use it only on a new or test database.
+
 ```bash
 cd backend
 npm run seed
@@ -84,10 +88,12 @@ npm run seed
 **Demo Accounts:**
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@taskmanager.com | Admin123 |
-| User | john@example.com | User1234 |
-| User | jane@example.com | User1234 |
-| Inactive | inactive@example.com | User1234 |
+| Admin | `ADMIN_EMAIL` (default admin@taskmanager.com) | your `ADMIN_PASSWORD` |
+| User | john@example.com | your `DEMO_USER_PASSWORD` |
+| User | jane@example.com | your `DEMO_USER_PASSWORD` |
+| Inactive | inactive@example.com | cannot log in |
+
+To change the password of an existing admin, set the new `ADMIN_PASSWORD` and run `npm run set-admin-password`. No other data changes.
 
 ### 3. Frontend Setup
 ```bash

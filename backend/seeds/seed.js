@@ -1,15 +1,22 @@
 const mongoose = require('mongoose');
-const bcrypt = require('bcryptjs');
-require('dotenv').config({ path: '../.env' });
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
 const User = require('../models/User');
 const Task = require('../models/Task');
 const { ActivityLog, ACTIVITY_ACTIONS } = require('../models/ActivityLog');
+const { getStarterUsers } = require('../config/starterUsers');
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/task_manager_rbac';
 
 const seedData = async () => {
   try {
+    // Check the passwords before anything is deleted
+    const starterUsers = getStarterUsers();
+    if (starterUsers.length < 4) {
+      throw new Error('Set ADMIN_PASSWORD and DEMO_USER_PASSWORD in backend/.env before seeding');
+    }
+
     await mongoose.connect(MONGO_URI);
     console.log('Connected to MongoDB for seeding...');
 
@@ -21,39 +28,8 @@ const seedData = async () => {
     ]);
     console.log('Cleared existing data');
 
-    // Create Admin user
-    const adminUser = await User.create({
-      name: 'Admin User',
-      email: 'admin@taskmanager.com',
-      password: 'Admin123',
-      role: 'Admin',
-      status: 'Active',
-    });
-
-    // Create regular users
-    const user1 = await User.create({
-      name: 'John Doe',
-      email: 'john@example.com',
-      password: 'User1234',
-      role: 'User',
-      status: 'Active',
-    });
-
-    const user2 = await User.create({
-      name: 'Jane Smith',
-      email: 'jane@example.com',
-      password: 'User1234',
-      role: 'User',
-      status: 'Active',
-    });
-
-    const inactiveUser = await User.create({
-      name: 'Inactive User',
-      email: 'inactive@example.com',
-      password: 'User1234',
-      role: 'User',
-      status: 'Inactive',
-    });
+    // Create the admin and demo users
+    const [adminUser, user1, user2] = await User.create(starterUsers, { ordered: true });
 
     console.log('Users created');
 
@@ -151,16 +127,14 @@ const seedData = async () => {
     console.log('Activity logs created');
 
     console.log('\n=== SEED COMPLETED ===');
-    console.log('Admin: admin@taskmanager.com / Admin123');
-    console.log('User1: john@example.com / User1234');
-    console.log('User2: jane@example.com / User1234');
-    console.log('Inactive: inactive@example.com / User1234 (cannot login)');
+    starterUsers.forEach(({ role, status, email }) => console.log(`${role} (${status}): ${email}`));
+    console.log('Passwords: the values you set in backend/.env');
     console.log('======================\n');
 
     await mongoose.disconnect();
     process.exit(0);
   } catch (error) {
-    console.error('Seed failed:', error);
+    console.error('Seed failed:', error.message);
     await mongoose.disconnect();
     process.exit(1);
   }

@@ -40,16 +40,24 @@ JWT_EXPIRES_IN=7d
 FRONTEND_URL=https://your-frontend-domain.com
 RATE_LIMIT_WINDOW_MS=900000
 RATE_LIMIT_MAX=100
+ADMIN_EMAIL=you@example.com
+ADMIN_PASSWORD=<your own, 12+ characters>
 ```
 
 > ⚠️ **Security:** `JWT_SECRET` must be at least 32 characters. Use `openssl rand -base64 48` to generate.
 
-### Step 3 — Seed Database (First Time)
+### Step 3 — Admin Account (First Time)
+
+When the database is empty, the server creates the admin from `ADMIN_EMAIL` and `ADMIN_PASSWORD` on first start.
+
+To change the password of an existing admin, set the new `ADMIN_PASSWORD` and run:
 
 ```bash
 cd backend
-npm run seed
+npm run set-admin-password
 ```
+
+For sample data on a **test** database, also set `DEMO_USER_PASSWORD` and run `npm run seed`. Seeding deletes all existing users, tasks and logs.
 
 ### Step 4 — Start Backend with PM2
 
@@ -243,7 +251,7 @@ Add `vercel.json` for SPA routing:
 2. Add IP `0.0.0.0/0` to network access (or your server IP)
 3. Create database user
 4. Get connection string and set as `MONGO_URI`
-5. Run seed: `npm run seed`
+5. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before the first start (see Step 3)
 
 ---
 
@@ -259,6 +267,9 @@ Add `vercel.json` for SPA routing:
 | `FRONTEND_URL` | No | `http://localhost:5173` | CORS allowed origin |
 | `RATE_LIMIT_WINDOW_MS` | No | `900000` | Rate limit window (ms) |
 | `RATE_LIMIT_MAX` | No | `100` | Max requests per window |
+| `ADMIN_EMAIL` | No | `admin@taskmanager.com` | Admin account email |
+| `ADMIN_PASSWORD` | First start | — | Admin password (min 12 chars) |
+| `DEMO_USER_PASSWORD` | No | — | Creates the demo users when set (min 12 chars) |
 
 ---
 

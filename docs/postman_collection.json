@@ -7,7 +7,9 @@
   "variable": [
     { "key": "baseUrl", "value": "http://localhost:5000/api" },
     { "key": "adminToken", "value": "" },
-    { "key": "userToken", "value": "" }
+    { "key": "userToken", "value": "" },
+    { "key": "adminPassword", "value": "" },
+    { "key": "demoUserPassword", "value": "" }
   ],
   "item": [
     {
@@ -39,7 +41,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\"email\": \"admin@taskmanager.com\", \"password\": \"Admin123\"}"
+              "raw": "{\"email\": \"admin@taskmanager.com\", \"password\": \"{{adminPassword}}\"}"
             }
           }
         },
@@ -57,7 +59,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\"email\": \"john@example.com\", \"password\": \"User1234\"}"
+              "raw": "{\"email\": \"john@example.com\", \"password\": \"{{demoUserPassword}}\"}"
             }
           }
         },

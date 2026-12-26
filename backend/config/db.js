@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const logger = require('../utils/logger');
+const { createStarterUsersIfEmpty } = require('./starterUsers');
 
 const connectDB = async () => {
   try {
@@ -23,18 +24,12 @@ const connectDB = async () => {
     }
     const conn = mongoose.connection;
 
-    // Seed database if empty
-    const User = require('../models/User');
-    const count = await User.countDocuments();
-    if (count === 0) {
-      logger.info('Database is empty. Seeding default users...');
-      await User.create([
-        { name: 'Admin User', email: 'admin@taskmanager.com', password: 'Admin123', role: 'Admin', status: 'Active' },
-        { name: 'John Doe', email: 'john@example.com', password: 'User1234', role: 'User', status: 'Active' },
-        { name: 'Jane Smith', email: 'jane@example.com', password: 'User1234', role: 'User', status: 'Active' },
-        { name: 'Inactive User', email: 'inactive@example.com', password: 'User1234', role: 'User', status: 'Inactive' }
-      ]);
-      logger.info('Database seeded successfully.');
+    // Add starter accounts to an empty database, using passwords from the environment
+    try {
+      const created = await createStarterUsersIfEmpty();
+      if (created > 0) logger.info(`Created ${created} starter account(s).`);
+    } catch (err) {
+      logger.error(`Starter accounts not created: ${err.message}`);
     }
 
     mongoose.connection.on('error', (err) => {
