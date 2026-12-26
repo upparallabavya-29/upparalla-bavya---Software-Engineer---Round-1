@@ -4,6 +4,8 @@ process.env.NODE_ENV = 'test';
 
 const request = require('supertest');
 const app = require('../app');
+const User = require('../models/User');
+const { generateToken } = require('../utils/jwt');
 const { connectTestDB, disconnectTestDB, clearTestDB } = require('./helpers/testDB');
 
 let userToken, adminToken, userId, adminId;
@@ -15,14 +17,15 @@ beforeAll(async () => {
 beforeEach(async () => {
   await clearTestDB();
 
-  const adminRes = await request(app).post('/api/auth/register').send({
+  // Sign-up only creates normal users, so add the admin directly
+  const admin = await User.create({
     name: 'Admin',
     email: 'admin@test.com',
     password: 'Admin1234',
     role: 'Admin',
   });
-  adminToken = adminRes.body.data.token;
-  adminId = adminRes.body.data.user.id;
+  adminToken = generateToken({ id: admin._id, role: admin.role });
+  adminId = admin._id.toString();
 
   const userRes = await request(app).post('/api/auth/register').send({
     name: 'User',

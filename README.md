@@ -137,6 +137,8 @@ npm run dev             # Starts on http://localhost:5173
 
 ## 🔒 RBAC Roles
 
+Every sign-up creates a normal user. The admin account comes only from `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+
 | Feature | User | Admin |
 |---------|------|-------|
 | View own tasks | ✅ | ✅ |

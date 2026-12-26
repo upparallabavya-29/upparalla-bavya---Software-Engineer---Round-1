@@ -62,12 +62,17 @@ describe('Auth API', () => {
       expect(res.statusCode).toBe(422);
     });
 
-    it('should register admin user with admin role', async () => {
+    it('should ignore a requested admin role', async () => {
       const res = await request(app)
         .post('/api/auth/register')
         .send({ ...registerData, role: 'Admin' });
       expect(res.statusCode).toBe(201);
-      expect(res.body.data.user.role).toBe('Admin');
+      expect(res.body.data.user.role).toBe('User');
+
+      const adminRes = await request(app)
+        .get('/api/admin/users')
+        .set('Authorization', `Bearer ${res.body.data.token}`);
+      expect(adminRes.statusCode).toBe(403);
     });
   });
 

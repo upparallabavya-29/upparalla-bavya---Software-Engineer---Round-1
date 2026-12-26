@@ -16,10 +16,6 @@ const registerValidation = [
     .notEmpty().withMessage('Password is required')
     .isLength({ min: 6 }).withMessage('Password must be at least 6 characters')
     .matches(/\d/).withMessage('Password must contain at least one number'),
-
-  body('role')
-    .optional()
-    .isIn(['Admin', 'User']).withMessage('Role must be Admin or User'),
 ];
 
 const loginValidation = [

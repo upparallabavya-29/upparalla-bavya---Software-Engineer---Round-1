@@ -15,18 +15,18 @@ const getClientInfo = (req) => ({
 });
 
 // @route   POST /api/auth/register
-// @desc    Register a new user
+// @desc    Register a new user. The account is always a normal user, whatever role is sent.
 // @access  Public
 router.post('/register', registerValidation, validateRequest, async (req, res, next) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password } = req.body;
 
     const existingUser = await User.findOne({ email }).lean();
     if (existingUser) {
       return sendError(res, 'Email already registered. Please use a different email.', 409);
     }
 
-    const user = await User.create({ name, email, password, role: role || 'User' });
+    const user = await User.create({ name, email, password, role: 'User' });
 
     const token = generateToken({ id: user._id, role: user.role });
 
