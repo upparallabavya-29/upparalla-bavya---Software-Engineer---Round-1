@@ -57,7 +57,7 @@ const AnalyticsPage = () => {
     <DashboardLayout>
       <div className="analytics-page">
         <div className="page-header">
-          <h1 className="page-title">📊 Analytics Dashboard</h1>
+          <h1 className="page-title"><span className="page-title-icon" aria-hidden="true">📊</span> Analytics Dashboard</h1>
         </div>
 
         {/* User Stats */}
@@ -90,8 +90,8 @@ const AnalyticsPage = () => {
                   data={taskStatusData}
                   cx="50%"
                   cy="50%"
-                  innerRadius={60}
-                  outerRadius={100}
+                  innerRadius={48}
+                  outerRadius={80}
                   paddingAngle={4}
                   dataKey="value"
                   label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}

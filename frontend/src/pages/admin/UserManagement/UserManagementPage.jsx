@@ -64,7 +64,7 @@ const UserManagementPage = () => {
   return (
     <DashboardLayout>
       <div className="page-header">
-        <h1 className="page-title">👥 User Management</h1>
+        <h1 className="page-title"><span className="page-title-icon" aria-hidden="true">👥</span> User Management</h1>
         <div className="badge badge-primary">{userPagination?.total || 0} users</div>
       </div>
 

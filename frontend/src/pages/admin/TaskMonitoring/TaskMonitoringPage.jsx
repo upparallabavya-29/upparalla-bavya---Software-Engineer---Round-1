@@ -49,7 +49,7 @@ const TaskMonitoringPage = () => {
   return (
     <DashboardLayout>
       <div className="page-header">
-        <h1 className="page-title">📋 Task Monitoring</h1>
+        <h1 className="page-title"><span className="page-title-icon" aria-hidden="true">📋</span> Task Monitoring</h1>
         <div className="badge badge-primary">{taskPagination?.total || 0} tasks</div>
       </div>
 

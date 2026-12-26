@@ -43,7 +43,7 @@ const ActivityLogsPage = () => {
   return (
     <DashboardLayout>
       <div className="page-header">
-        <h1 className="page-title">📜 Activity Logs</h1>
+        <h1 className="page-title"><span className="page-title-icon" aria-hidden="true">📜</span> Activity Logs</h1>
         <div className="badge badge-primary">{logPagination?.total || 0} records</div>
       </div>
 

@@ -699,6 +699,11 @@ a:hover {
   -webkit-text-fill-color: transparent;
 }
 
+/* Emoji need a visible text colour; the title's transparent fill hides their detail */
+.page-title-icon {
+  -webkit-text-fill-color: var(--color-text-primary);
+}
+
 /* ===== ANIMATION UTILITIES ===== */
 .fade-in {
   animation: fadeIn 0.3s ease;

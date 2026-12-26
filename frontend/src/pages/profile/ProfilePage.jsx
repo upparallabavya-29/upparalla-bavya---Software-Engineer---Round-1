@@ -38,7 +38,7 @@ const ProfilePage = () => {
   return (
     <DashboardLayout>
       <div className="page-header">
-        <h1 className="page-title">👤 My Profile</h1>
+        <h1 className="page-title"><span className="page-title-icon" aria-hidden="true">👤</span> My Profile</h1>
       </div>
 
       {toast && (

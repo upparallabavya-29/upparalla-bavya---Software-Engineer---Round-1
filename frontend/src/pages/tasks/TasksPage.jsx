@@ -90,7 +90,8 @@ const TasksPage = () => {
         {/* Header */}
         <div className="page-header">
           <h1 className="page-title">
-            {isAdmin ? '📋 All Tasks' : '✅ My Tasks'}
+            <span className="page-title-icon" aria-hidden="true">{isAdmin ? '📋' : '✅'}</span>{' '}
+            {isAdmin ? 'All Tasks' : 'My Tasks'}
           </h1>
           <div className="tasks-header-actions">
             <button className="btn btn-primary" onClick={() => setCreateModal(true)}>
